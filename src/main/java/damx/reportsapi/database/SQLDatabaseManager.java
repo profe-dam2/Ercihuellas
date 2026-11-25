@@ -7,11 +7,11 @@ import java.sql.SQLException;
 
 public class SQLDatabaseManager {
     //private static final Dotenv dotenv = Dotenv.load();
-    private static final int DB_PORT = 5432;
-    private static final String DB_USER = "postgres";
-    private static final String DB_PASSWORD = "1234";
-    private static final String DB_NAME = "postgres";
-    private static final String DB_HOST = "localhost";
+    private static final int DB_PORT = 10001;
+    private static final String DB_USER = "dam";
+    private static final String DB_PASSWORD = "dam1234";
+    private static final String DB_NAME = "dam";
+    private static final String DB_HOST = "192.168.29.12";
     /**
      * Establece una conexión a la base de datos PostgreSQL
      *

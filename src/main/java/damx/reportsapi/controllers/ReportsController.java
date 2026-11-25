@@ -35,7 +35,7 @@ public class ReportsController {
         System.out.println("Obteniendo informe");
         try {
             Map<String, Object> parms = new HashMap<>(); // Aquí van los parámetros/filtros (si son necesarios)
-            byte[] report = reportService.generarReport("NOMBRE JASPER", parms); // Indicar nombre del archivo .jasper
+            byte[] report = reportService.generarReport("Animales", parms); // Indicar nombre del archivo .jasper
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_PDF);
             headers.add("Content-Disposition","inline; filename=report.pdf");
@@ -49,4 +49,27 @@ public class ReportsController {
         }
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
     }
+
+    @GetMapping("/animales/{especie}")
+    public ResponseEntity<byte[]> animales(@PathVariable String especie){
+        System.out.println("Obteniendo informe de las especies de los animales");
+        System.out.println(especie);
+        try {
+            Map<String, Object> parms = new HashMap<>(); // Aquí van los parámetros/filtros (si son necesarios)
+            parms.put("especie", especie.toLowerCase());
+            byte[] report = reportService.generarReport("AnimalesEspecie", parms); // Indicar nombre del archivo .jasper
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            headers.add("Content-Disposition","inline; filename=report.pdf");
+            return new ResponseEntity<>(report, headers, HttpStatus.OK);
+
+        } catch (FileNotFoundException e) {
+            System.out.println(e.getMessage());
+
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
+    }
+
 }
