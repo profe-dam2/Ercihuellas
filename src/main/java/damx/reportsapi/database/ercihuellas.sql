@@ -570,3 +570,6 @@ VALUES
     (13,'2024-08-23', 45.00, 'tarjeta', 'Donación mensual'),
     (14,'2024-09-24', 50.00, 'transferencia', 'Para ayudar con tratamientos caros');
 
+
+SELECT DISTINCT raza
+FROM ercihuellas.animal;
