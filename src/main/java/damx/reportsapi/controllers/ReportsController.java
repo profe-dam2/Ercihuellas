@@ -94,4 +94,27 @@ public class ReportsController {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
     }
 
+
+    @GetMapping("/informe_animal/{idanimal}")
+    public ResponseEntity<byte[]> informe_animal(@PathVariable String idanimal){
+        System.out.println("Obteniendo informe de un animal por id");
+        try {
+            Map<String, Object> parms = new HashMap<>(); // Aquí van los parámetros/filtros (si son necesarios)
+            int id_animal = Integer.valueOf(idanimal);
+            parms.put("id_animal", id_animal);
+            byte[] report = reportService.generarReport("AnimalInforme", parms); // Indicar nombre del archivo .jasper
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            headers.add("Content-Disposition","inline; filename=report.pdf");
+            return new ResponseEntity<>(report, headers, HttpStatus.OK);
+
+        } catch (FileNotFoundException e) {
+            System.out.println(e.getMessage());
+
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
+    }
+
 }
