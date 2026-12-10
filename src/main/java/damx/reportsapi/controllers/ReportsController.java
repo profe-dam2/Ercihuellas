@@ -50,6 +50,30 @@ public class ReportsController {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
     }
 
+    @GetMapping("/animales_fechas/{fechadesde}/{fechahasta}/{}")
+    public ResponseEntity<byte[]> animales_fechas(@PathVariable String fechadesde,
+                                                  @PathVariable String fechahasta){
+        System.out.println("Obteniendo informe entre fechas");
+        try {
+            Map<String, Object> parms = new HashMap<>(); // Aquí van los parámetros/filtros (si son necesarios)
+            parms.put("fechadesde", Date.valueOf(fechadesde));
+            parms.put("fechahasta", Date.valueOf(fechahasta));
+            byte[] report = reportService.generarReport("AnimalesFechas", parms); // Indicar nombre del archivo .jasper
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            headers.add("Content-Disposition","inline; filename=report.pdf");
+            return new ResponseEntity<>(report, headers, HttpStatus.OK);
+
+        } catch (FileNotFoundException e) {
+            System.out.println(e.getMessage());
+
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
+    }
+
+
     @GetMapping("/animales/{especie}")
     public ResponseEntity<byte[]> animales(@PathVariable String especie){
         System.out.println("Obteniendo informe de las especies de los animales");
